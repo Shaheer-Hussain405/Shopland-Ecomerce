@@ -1,0 +1,105 @@
+* {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media only screen and (max-width: 1024px) {
+  .trend-nav a:focus .dropdown-nav {
+    scale: 1;
+  }
+}
+@media only screen and (min-width: 0) and (max-width: 562px) {
+  #search {
+    width: 150px;
+  }
+  #search:focus {
+    width: 210px;
+  }
+}
+@media only screen and (min-width: 0) and (max-width: 467px) {
+  .searchbar {
+    display: none;
+  }
+  .daynight {
+    display: none;
+  }
+  .mainNav {
+    justify-content: space-between;
+  }
+}
+
+/* Lower Navbar ------------------------------------------------------------------- */
+
+.page-navigations a {
+  padding: 8px 6px;
+  position: relative;
+  z-index: 100;
+  user-select: none;
+}
+.page-navigations a::before,
+.trend-nav a::before {
+  content: "";
+  position: absolute;
+  bottom: 0%;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background-color: #f59e0b;
+  z-index: -1;
+  transition: all 200ms ease;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+.dark .page-navigations a::before,
+.dark .trend-nav a::before {
+  background-color: #bc7a07;
+}
+.page-navigations a:hover::before,
+.page-navigations a:hover {
+  height: 100%;
+  color: white;
+  font-weight: 600;
+}
+
+.page-navigations a:active {
+  scale: 0.95;
+}
+
+/* dropdown navs ----- */
+
+.dropdown-nav a:hover::before,
+.dropdown-nav a:hover {
+  font-weight: 400;
+  font-size: 14px;
+  width: 100%;
+  /* transform-origin: center right; */
+}
+.trend-nav a:hover {
+  font-weight: 400;
+}
+.trend-nav a:focus,
+.trend-nav a:focus::before {
+  font-weight: 400;
+  height: 100%;
+  /* color: white; */
+}
+.dropdown-nav a:active {
+  scale: 0.95;
+}
+.dropdown-nav:active {
+  scale: 0;
+  display: none;
+}
+.dropdown-nav a::before {
+  content: "";
+  position: absolute;
+  bottom: 0%;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background-color: #f59e0b;
+  z-index: -1;
+  transition: all 300ms ease;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
+}
